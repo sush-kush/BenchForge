@@ -1,0 +1,248 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 25,
+            "passed": 25,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796458565.1395273,
+            "stop": 1796458565.3610358
+        },
+        "tests": [
+            {
+                "name": "test_constraints.py::test_public_constraint_api",
+                "status": "passed",
+                "duration": 0.002040326999122044,
+                "start": 1796458565.2902203,
+                "stop": 1796458565.2929008,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_constraint_constructor_validation",
+                "status": "passed",
+                "duration": 0.0011131970004498726,
+                "start": 1796458565.2933,
+                "stop": 1796458565.2947245,
+                "retries": 2,
+                "file_path": "test_constraints.py",
+                "tags": [
+                    "parametrize::constraint_name::['MutuallyExclusive', 'ExactlyOneOf', 'RequiredTogether']"
+                ]
+            },
+            {
+                "name": "test_constraints.py::test_unknown_parameter_name_fails_during_construction",
+                "status": "passed",
+                "duration": 0.0014653670000370767,
+                "start": 1796458565.2999096,
+                "stop": 1796458565.3017693,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_duplicate_parameter_name_fails_during_construction",
+                "status": "passed",
+                "duration": 0.00098447100026533,
+                "start": 1796458565.3021677,
+                "stop": 1796458565.303363,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_mutually_exclusive_rejects_two_supplied_parameters",
+                "status": "passed",
+                "duration": 0.005940970000210655,
+                "start": 1796458565.3037143,
+                "stop": 1796458565.3100522,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_mutually_exclusive_allows_zero_or_one",
+                "status": "passed",
+                "duration": 0.0021546359994317754,
+                "start": 1796458565.3106456,
+                "stop": 1796458565.313176,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_mutually_exclusive_counts_explicit_false_flag",
+                "status": "passed",
+                "duration": 0.0016416429998571402,
+                "start": 1796458565.313507,
+                "stop": 1796458565.315791,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_exactly_one_of_requires_one_supplied_parameter",
+                "status": "passed",
+                "duration": 0.003775951000079658,
+                "start": 1796458565.3162062,
+                "stop": 1796458565.3203142,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_required_together_requires_all_supplied_parameters",
+                "status": "passed",
+                "duration": 0.002374580999912723,
+                "start": 1796458565.3206367,
+                "stop": 1796458565.3232365,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_source_precedence_and_presence_semantics",
+                "status": "passed",
+                "duration": 0.0039974999995138205,
+                "start": 1796458565.323887,
+                "stop": 1796458565.328265,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_parameter_default_does_not_count_as_supplied",
+                "status": "passed",
+                "duration": 0.001319843999681325,
+                "start": 1796458565.328622,
+                "stop": 1796458565.3301628,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_default_map_falsy_and_none_count_as_supplied",
+                "status": "passed",
+                "duration": 0.0035207779997108446,
+                "start": 1796458565.33057,
+                "stop": 1796458565.3344064,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_empty_multiple_value_is_missing",
+                "status": "passed",
+                "duration": 0.0015331619997596135,
+                "start": 1796458565.3347683,
+                "stop": 1796458565.336597,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_empty_nargs_value_is_missing",
+                "status": "passed",
+                "duration": 0.001528288000372413,
+                "start": 1796458565.3368852,
+                "stop": 1796458565.3386772,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_constraints_validate_in_declaration_order",
+                "status": "passed",
+                "duration": 0.0015437620004377095,
+                "start": 1796458565.3389368,
+                "stop": 1796458565.340762,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_resilient_parsing_skips_constraint_validation",
+                "status": "passed",
+                "duration": 0.0010801659996104718,
+                "start": 1796458565.3411062,
+                "stop": 1796458565.342415,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_mutation_of_constrained_parameter_fails_loudly",
+                "status": "passed",
+                "duration": 0.0013561069999923347,
+                "start": 1796458565.342703,
+                "stop": 1796458565.3443406,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_renaming_or_duplicating_constrained_parameter_fails_loudly",
+                "status": "passed",
+                "duration": 0.0015427980001732067,
+                "start": 1796458565.344639,
+                "stop": 1796458565.3464444,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_removal_of_constrained_parameter_fails_loudly",
+                "status": "passed",
+                "duration": 0.0010230919997411547,
+                "start": 1796458565.3467185,
+                "stop": 1796458565.3479512,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_unrelated_parameter_append_is_allowed",
+                "status": "passed",
+                "duration": 0.001350884000203223,
+                "start": 1796458565.3482037,
+                "stop": 1796458565.3498342,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_group_and_group_command_decorators_accept_constraints",
+                "status": "passed",
+                "duration": 0.0018159579999519337,
+                "start": 1796458565.3501914,
+                "stop": 1796458565.3522487,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_group_decorator_enforces_constraints_when_group_executes",
+                "status": "passed",
+                "duration": 0.0012628859999495035,
+                "start": 1796458565.3525386,
+                "stop": 1796458565.3540719,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_nested_group_group_decorator_enforces_constraints",
+                "status": "passed",
+                "duration": 0.0024293669998769474,
+                "start": 1796458565.35433,
+                "stop": 1796458565.3570063,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_deprecated_positional_argument_remains_compatible",
+                "status": "passed",
+                "duration": 0.0006907349998073187,
+                "start": 1796458565.3573492,
+                "stop": 1796458565.3582754,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            },
+            {
+                "name": "test_constraints.py::test_custom_invoke_that_calls_super_retains_validation",
+                "status": "passed",
+                "duration": 0.001902316000268911,
+                "start": 1796458565.3585863,
+                "stop": 1796458565.3607333,
+                "retries": 0,
+                "file_path": "test_constraints.py"
+            }
+        ]
+    }
+}

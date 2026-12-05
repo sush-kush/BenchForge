@@ -1,0 +1,8 @@
+{
+  "description": "Feature acceptance tests that must fail on the Click 8.5.1 baseline and pass after the reference implementation.",
+  "command": "pytest -q /tests/test_constraints.py",
+  "test_file": "tests/test_constraints.py",
+  "expected_baseline": "fail",
+  "expected_reference": "pass",
+  "test_count": 25
+}

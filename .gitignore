@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local credentials and configuration
+.aws/
+.codex/
+.agents/
+.env
+.env.*
+!.env.example
+
+# Generated Harbor runs
+/jobs/
+/harbor_jobs/
+
+# Nested source repository Git metadata
+/repos/click/.git/
+
+# Temporary files
+.DS_Store
+Thumbs.db
+
+# Local Click working clone
+/repos/

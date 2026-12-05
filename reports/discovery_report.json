@@ -1,0 +1,1230 @@
+{
+  "repository": "pallets/click",
+  "release": "8.5.1",
+  "method": "AST public-symbol coverage plus documentation corpus comparison",
+  "modules": [
+    {
+      "module": "src/click/__init__.py",
+      "public_symbols": [],
+      "tested_symbols": [],
+      "undocumented_symbols": [],
+      "test_coverage_ratio": 1.0
+    },
+    {
+      "module": "src/click/_compat.py",
+      "public_symbols": [
+        "close",
+        "get_best_encoding",
+        "get_binary_stderr",
+        "get_binary_stdin",
+        "get_binary_stdout",
+        "get_text_stderr",
+        "get_text_stdin",
+        "get_text_stdout",
+        "is_ascii_encoding",
+        "isatty",
+        "name",
+        "open_stream",
+        "read1",
+        "readable",
+        "seekable",
+        "should_strip_ansi",
+        "strip_ansi",
+        "term_len",
+        "writable"
+      ],
+      "tested_symbols": [
+        "close",
+        "isatty",
+        "name",
+        "readable",
+        "should_strip_ansi",
+        "strip_ansi",
+        "term_len",
+        "writable"
+      ],
+      "undocumented_symbols": [
+        "get_best_encoding",
+        "get_binary_stderr",
+        "get_binary_stdin",
+        "get_binary_stdout",
+        "get_text_stderr",
+        "get_text_stdin",
+        "get_text_stdout",
+        "is_ascii_encoding",
+        "isatty",
+        "open_stream",
+        "read1",
+        "seekable",
+        "should_strip_ansi",
+        "strip_ansi",
+        "term_len"
+      ],
+      "test_coverage_ratio": 0.421
+    },
+    {
+      "module": "src/click/_termui_impl.py",
+      "public_symbols": [
+        "Editor",
+        "ProgressBar",
+        "close",
+        "edit",
+        "edit_files",
+        "eta",
+        "finish",
+        "flush",
+        "format_bar",
+        "format_eta",
+        "format_pct",
+        "format_pos",
+        "format_progress_line",
+        "generator",
+        "get_editor",
+        "get_pager_file",
+        "make_step",
+        "open_url",
+        "pct",
+        "render_finish",
+        "render_progress",
+        "time_per_iteration",
+        "update",
+        "write",
+        "writelines"
+      ],
+      "tested_symbols": [
+        "Editor",
+        "close",
+        "edit",
+        "edit_files",
+        "eta",
+        "finish",
+        "flush",
+        "format_bar",
+        "format_eta",
+        "format_pct",
+        "format_pos",
+        "format_progress_line",
+        "generator",
+        "get_pager_file",
+        "pct",
+        "time_per_iteration",
+        "update",
+        "write"
+      ],
+      "undocumented_symbols": [
+        "ProgressBar",
+        "edit_files",
+        "format_bar",
+        "format_eta",
+        "format_pct",
+        "format_pos",
+        "format_progress_line",
+        "get_editor",
+        "make_step",
+        "pct",
+        "render_finish",
+        "render_progress",
+        "time_per_iteration",
+        "writelines"
+      ],
+      "test_coverage_ratio": 0.72
+    },
+    {
+      "module": "src/click/_textwrap.py",
+      "public_symbols": [
+        "TextWrapper",
+        "extra_indent",
+        "indent_only"
+      ],
+      "tested_symbols": [],
+      "undocumented_symbols": [
+        "TextWrapper",
+        "extra_indent",
+        "indent_only"
+      ],
+      "test_coverage_ratio": 0.0
+    },
+    {
+      "module": "src/click/_utils.py",
+      "public_symbols": [
+        "Sentinel"
+      ],
+      "tested_symbols": [
+        "Sentinel"
+      ],
+      "undocumented_symbols": [],
+      "test_coverage_ratio": 1.0
+    },
+    {
+      "module": "src/click/_winconsole.py",
+      "public_symbols": [
+        "ConsoleStream",
+        "isatty",
+        "name",
+        "readable",
+        "readinto",
+        "writable",
+        "write",
+        "writelines"
+      ],
+      "tested_symbols": [
+        "isatty",
+        "name",
+        "readable",
+        "writable",
+        "write"
+      ],
+      "undocumented_symbols": [
+        "ConsoleStream",
+        "isatty",
+        "readinto",
+        "writelines"
+      ],
+      "test_coverage_ratio": 0.625
+    },
+    {
+      "module": "src/click/core.py",
+      "public_symbols": [
+        "Argument",
+        "Command",
+        "CommandCollection",
+        "Context",
+        "Group",
+        "Option",
+        "Parameter",
+        "ParameterSource",
+        "abort",
+        "add_command",
+        "add_source",
+        "add_to_parser",
+        "augment_usage_errors",
+        "batch",
+        "call_on_close",
+        "close",
+        "collect_usage_pieces",
+        "command",
+        "command_path",
+        "consume_value",
+        "ensure_object",
+        "exit",
+        "fail",
+        "find_object",
+        "find_root",
+        "flag_activation_value",
+        "format_arguments",
+        "format_commands",
+        "format_epilog",
+        "format_help",
+        "format_help_text",
+        "format_options",
+        "format_usage",
+        "forward",
+        "get_command",
+        "get_default",
+        "get_error_hint",
+        "get_help",
+        "get_help_extra",
+        "get_help_option",
+        "get_help_option_names",
+        "get_help_record",
+        "get_help_spec",
+        "get_parameter_source",
+        "get_params",
+        "get_short_help_str",
+        "get_usage",
+        "get_usage_pieces",
+        "group",
+        "handle_parse_result",
+        "human_readable_name",
+        "invoke",
+        "is_bool_flag",
+        "iter_params_for_processing",
+        "list_commands",
+        "lookup_default",
+        "main",
+        "make_context",
+        "make_formatter",
+        "make_metavar",
+        "make_parser",
+        "meta",
+        "parse_args",
+        "process_value",
+        "prompt_for_value",
+        "protected_args",
+        "resolve_command",
+        "resolve_envvar_value",
+        "result_callback",
+        "scope",
+        "set_parameter_source",
+        "shell_complete",
+        "to_info_dict",
+        "type_cast_value",
+        "value_from_envvar",
+        "value_is_missing",
+        "with_resource"
+      ],
+      "tested_symbols": [
+        "Argument",
+        "Command",
+        "Context",
+        "Group",
+        "Option",
+        "Parameter",
+        "ParameterSource",
+        "abort",
+        "add_command",
+        "add_to_parser",
+        "call_on_close",
+        "close",
+        "command",
+        "exit",
+        "fail",
+        "format_help",
+        "format_help_text",
+        "forward",
+        "get_command",
+        "get_default",
+        "get_help",
+        "get_help_extra",
+        "get_help_option",
+        "get_help_option_names",
+        "get_help_record",
+        "get_help_spec",
+        "get_parameter_source",
+        "get_short_help_str",
+        "get_usage",
+        "group",
+        "handle_parse_result",
+        "invoke",
+        "is_bool_flag",
+        "iter_params_for_processing",
+        "lookup_default",
+        "main",
+        "make_context",
+        "meta",
+        "parse_args",
+        "process_value",
+        "protected_args",
+        "resolve_command",
+        "result_callback",
+        "scope",
+        "shell_complete",
+        "to_info_dict",
+        "type_cast_value",
+        "with_resource"
+      ],
+      "undocumented_symbols": [
+        "add_source",
+        "add_to_parser",
+        "augment_usage_errors",
+        "batch",
+        "collect_usage_pieces",
+        "command_path",
+        "consume_value",
+        "find_root",
+        "flag_activation_value",
+        "format_arguments",
+        "format_commands",
+        "format_epilog",
+        "format_help",
+        "format_help_text",
+        "format_options",
+        "format_usage",
+        "get_default",
+        "get_error_hint",
+        "get_help",
+        "get_help_extra",
+        "get_help_option",
+        "get_help_option_names",
+        "get_help_record",
+        "get_help_spec",
+        "get_params",
+        "get_usage",
+        "get_usage_pieces",
+        "handle_parse_result",
+        "human_readable_name",
+        "is_bool_flag",
+        "iter_params_for_processing",
+        "lookup_default",
+        "make_formatter",
+        "make_metavar",
+        "make_parser",
+        "parse_args",
+        "process_value",
+        "prompt_for_value",
+        "protected_args",
+        "resolve_envvar_value",
+        "scope",
+        "set_parameter_source",
+        "to_info_dict",
+        "type_cast_value",
+        "value_from_envvar",
+        "value_is_missing"
+      ],
+      "test_coverage_ratio": 0.623
+    },
+    {
+      "module": "src/click/decorators.py",
+      "public_symbols": [
+        "argument",
+        "command",
+        "confirmation_option",
+        "custom_version_option",
+        "group",
+        "help_option",
+        "make_pass_decorator",
+        "option",
+        "pass_context",
+        "pass_meta_key",
+        "pass_obj",
+        "password_option",
+        "version_option"
+      ],
+      "tested_symbols": [
+        "argument",
+        "command",
+        "custom_version_option",
+        "group",
+        "help_option",
+        "make_pass_decorator",
+        "option",
+        "pass_context",
+        "pass_meta_key",
+        "pass_obj",
+        "version_option"
+      ],
+      "undocumented_symbols": [],
+      "test_coverage_ratio": 0.846
+    },
+    {
+      "module": "src/click/exceptions.py",
+      "public_symbols": [
+        "Abort",
+        "BadArgumentUsage",
+        "BadOptionUsage",
+        "BadParameter",
+        "ClickException",
+        "Exit",
+        "FileError",
+        "MissingParameter",
+        "NoArgsIsHelpError",
+        "NoSuchCommand",
+        "NoSuchOption",
+        "UsageError",
+        "format_message",
+        "show"
+      ],
+      "tested_symbols": [
+        "Abort",
+        "BadParameter",
+        "ClickException",
+        "Exit",
+        "FileError",
+        "MissingParameter",
+        "format_message",
+        "show"
+      ],
+      "undocumented_symbols": [
+        "MissingParameter",
+        "NoArgsIsHelpError",
+        "format_message"
+      ],
+      "test_coverage_ratio": 0.571
+    },
+    {
+      "module": "src/click/formatting.py",
+      "public_symbols": [
+        "HelpFormatter",
+        "dedent",
+        "getvalue",
+        "indent",
+        "indentation",
+        "iter_rows",
+        "join_options",
+        "measure_table",
+        "section",
+        "wrap_text",
+        "write",
+        "write_dl",
+        "write_heading",
+        "write_paragraph",
+        "write_text",
+        "write_usage"
+      ],
+      "tested_symbols": [
+        "HelpFormatter",
+        "dedent",
+        "getvalue",
+        "indent",
+        "indentation",
+        "section",
+        "wrap_text",
+        "write",
+        "write_heading",
+        "write_text",
+        "write_usage"
+      ],
+      "undocumented_symbols": [
+        "dedent",
+        "indent",
+        "indentation",
+        "iter_rows",
+        "join_options",
+        "measure_table",
+        "write_dl",
+        "write_heading",
+        "write_paragraph",
+        "write_usage"
+      ],
+      "test_coverage_ratio": 0.688
+    },
+    {
+      "module": "src/click/globals.py",
+      "public_symbols": [
+        "get_current_context",
+        "pop_context",
+        "push_context",
+        "resolve_color_default"
+      ],
+      "tested_symbols": [
+        "get_current_context"
+      ],
+      "undocumented_symbols": [
+        "pop_context",
+        "push_context",
+        "resolve_color_default"
+      ],
+      "test_coverage_ratio": 0.25
+    },
+    {
+      "module": "src/click/parser.py",
+      "public_symbols": [
+        "add_argument",
+        "add_option",
+        "parse_args",
+        "process",
+        "takes_value"
+      ],
+      "tested_symbols": [
+        "add_option",
+        "parse_args",
+        "process"
+      ],
+      "undocumented_symbols": [
+        "add_argument",
+        "add_option",
+        "parse_args",
+        "takes_value"
+      ],
+      "test_coverage_ratio": 0.6
+    },
+    {
+      "module": "src/click/shell_completion.py",
+      "public_symbols": [
+        "BashComplete",
+        "CompletionItem",
+        "FishComplete",
+        "PowerShellComplete",
+        "ShellComplete",
+        "ZshComplete",
+        "add_completion_class",
+        "complete",
+        "format_completion",
+        "func_name",
+        "get_completion_args",
+        "get_completion_class",
+        "get_completions",
+        "shell_complete",
+        "source",
+        "source_vars",
+        "split_arg_string"
+      ],
+      "tested_symbols": [
+        "BashComplete",
+        "CompletionItem",
+        "FishComplete",
+        "PowerShellComplete",
+        "ShellComplete",
+        "ZshComplete",
+        "add_completion_class",
+        "complete",
+        "format_completion",
+        "get_completions",
+        "shell_complete",
+        "source",
+        "split_arg_string"
+      ],
+      "undocumented_symbols": [
+        "BashComplete",
+        "FishComplete",
+        "PowerShellComplete",
+        "ZshComplete",
+        "func_name",
+        "get_completion_class",
+        "get_completions",
+        "source_vars"
+      ],
+      "test_coverage_ratio": 0.765
+    },
+    {
+      "module": "src/click/termui.py",
+      "public_symbols": [
+        "clear",
+        "confirm",
+        "echo_via_pager",
+        "edit",
+        "get_pager_file",
+        "getchar",
+        "hidden_prompt_func",
+        "launch",
+        "pause",
+        "progressbar",
+        "prompt",
+        "raw_terminal",
+        "secho",
+        "style",
+        "unstyle"
+      ],
+      "tested_symbols": [
+        "clear",
+        "confirm",
+        "echo_via_pager",
+        "edit",
+        "get_pager_file",
+        "getchar",
+        "hidden_prompt_func",
+        "launch",
+        "pause",
+        "progressbar",
+        "prompt",
+        "secho",
+        "style",
+        "unstyle"
+      ],
+      "undocumented_symbols": [
+        "hidden_prompt_func",
+        "raw_terminal"
+      ],
+      "test_coverage_ratio": 0.933
+    },
+    {
+      "module": "src/click/testing.py",
+      "public_symbols": [
+        "BytesIOCopy",
+        "CliRunner",
+        "EchoingStdin",
+        "Result",
+        "StreamMixer",
+        "close",
+        "fileno",
+        "flush",
+        "get_default_prog_name",
+        "invoke",
+        "isolated_filesystem",
+        "isolation",
+        "make_env",
+        "make_input_stream",
+        "mode",
+        "name",
+        "output",
+        "read",
+        "read1",
+        "readline",
+        "readlines",
+        "start",
+        "stderr",
+        "stdout",
+        "stop",
+        "write"
+      ],
+      "tested_symbols": [
+        "BytesIOCopy",
+        "CliRunner",
+        "Result",
+        "StreamMixer",
+        "close",
+        "fileno",
+        "flush",
+        "invoke",
+        "isolated_filesystem",
+        "isolation",
+        "mode",
+        "name",
+        "output",
+        "read",
+        "readline",
+        "start",
+        "stderr",
+        "stdout",
+        "stop",
+        "write"
+      ],
+      "undocumented_symbols": [
+        "BytesIOCopy",
+        "EchoingStdin",
+        "StreamMixer",
+        "get_default_prog_name",
+        "make_env",
+        "make_input_stream",
+        "read1",
+        "readlines"
+      ],
+      "test_coverage_ratio": 0.769
+    },
+    {
+      "module": "src/click/types.py",
+      "public_symbols": [
+        "BoolParamType",
+        "Choice",
+        "CompositeParamType",
+        "DateTime",
+        "DateTimeInfoDict",
+        "File",
+        "FileInfoDict",
+        "FloatParamType",
+        "FloatRange",
+        "FuncParamType",
+        "IntParamType",
+        "IntRange",
+        "OptionHelpExtra",
+        "ParamType",
+        "ParamTypeInfoDict",
+        "Path",
+        "PathInfoDict",
+        "StringParamType",
+        "Tuple",
+        "TupleInfoDict",
+        "UUIDParameterType",
+        "UnprocessedParamType",
+        "arity",
+        "coerce_path_result",
+        "convert",
+        "convert_type",
+        "fail",
+        "get_invalid_choice_message",
+        "get_metavar",
+        "get_missing_message",
+        "name",
+        "normalize_choice",
+        "resolve_lazy_flag",
+        "shell_complete",
+        "split_envvar_value",
+        "str_to_bool",
+        "to_info_dict"
+      ],
+      "tested_symbols": [
+        "Choice",
+        "DateTime",
+        "File",
+        "FloatRange",
+        "FuncParamType",
+        "IntRange",
+        "ParamType",
+        "Path",
+        "Tuple",
+        "convert",
+        "convert_type",
+        "fail",
+        "get_invalid_choice_message",
+        "get_metavar",
+        "name",
+        "shell_complete",
+        "to_info_dict"
+      ],
+      "undocumented_symbols": [
+        "CompositeParamType",
+        "DateTimeInfoDict",
+        "FileInfoDict",
+        "FloatParamType",
+        "FuncParamType",
+        "OptionHelpExtra",
+        "ParamTypeInfoDict",
+        "PathInfoDict",
+        "TupleInfoDict",
+        "UUIDParameterType",
+        "UnprocessedParamType",
+        "coerce_path_result",
+        "convert_type",
+        "get_invalid_choice_message",
+        "resolve_lazy_flag",
+        "str_to_bool",
+        "to_info_dict"
+      ],
+      "test_coverage_ratio": 0.459
+    },
+    {
+      "module": "src/click/utils.py",
+      "public_symbols": [
+        "close",
+        "close_intelligently",
+        "echo",
+        "flush",
+        "format_filename",
+        "get_app_dir",
+        "make_str",
+        "open",
+        "open_file"
+      ],
+      "tested_symbols": [
+        "close",
+        "echo",
+        "flush",
+        "format_filename",
+        "make_str",
+        "open",
+        "open_file"
+      ],
+      "undocumented_symbols": [
+        "close_intelligently"
+      ],
+      "test_coverage_ratio": 0.778
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/_compat.py",
+      "symbols": [
+        "get_best_encoding",
+        "get_binary_stderr",
+        "get_binary_stdin",
+        "get_binary_stdout",
+        "get_text_stderr",
+        "get_text_stdin",
+        "get_text_stdout",
+        "is_ascii_encoding",
+        "open_stream",
+        "read1",
+        "seekable"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/_compat.py",
+      "symbols": [
+        "get_best_encoding",
+        "get_binary_stderr",
+        "get_binary_stdin",
+        "get_binary_stdout",
+        "get_text_stderr",
+        "get_text_stdin",
+        "get_text_stdout",
+        "is_ascii_encoding",
+        "isatty",
+        "open_stream",
+        "read1",
+        "seekable",
+        "should_strip_ansi",
+        "strip_ansi",
+        "term_len"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/_termui_impl.py",
+      "symbols": [
+        "ProgressBar",
+        "get_editor",
+        "make_step",
+        "open_url",
+        "render_finish",
+        "render_progress",
+        "writelines"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/_termui_impl.py",
+      "symbols": [
+        "ProgressBar",
+        "edit_files",
+        "format_bar",
+        "format_eta",
+        "format_pct",
+        "format_pos",
+        "format_progress_line",
+        "get_editor",
+        "make_step",
+        "pct",
+        "render_finish",
+        "render_progress",
+        "time_per_iteration",
+        "writelines"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/_textwrap.py",
+      "symbols": [
+        "TextWrapper",
+        "extra_indent",
+        "indent_only"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/_textwrap.py",
+      "symbols": [
+        "TextWrapper",
+        "extra_indent",
+        "indent_only"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/_winconsole.py",
+      "symbols": [
+        "ConsoleStream",
+        "readinto",
+        "writelines"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/_winconsole.py",
+      "symbols": [
+        "ConsoleStream",
+        "isatty",
+        "readinto",
+        "writelines"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/core.py",
+      "symbols": [
+        "CommandCollection",
+        "add_source",
+        "augment_usage_errors",
+        "batch",
+        "collect_usage_pieces",
+        "command_path",
+        "consume_value",
+        "ensure_object",
+        "find_object",
+        "find_root",
+        "flag_activation_value",
+        "format_arguments",
+        "format_commands",
+        "format_epilog",
+        "format_options",
+        "format_usage",
+        "get_error_hint",
+        "get_params",
+        "get_usage_pieces",
+        "human_readable_name",
+        "list_commands",
+        "make_formatter",
+        "make_metavar",
+        "make_parser",
+        "prompt_for_value",
+        "resolve_envvar_value",
+        "set_parameter_source",
+        "value_from_envvar",
+        "value_is_missing"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/core.py",
+      "symbols": [
+        "add_source",
+        "add_to_parser",
+        "augment_usage_errors",
+        "batch",
+        "collect_usage_pieces",
+        "command_path",
+        "consume_value",
+        "find_root",
+        "flag_activation_value",
+        "format_arguments",
+        "format_commands",
+        "format_epilog",
+        "format_help",
+        "format_help_text",
+        "format_options",
+        "format_usage",
+        "get_default",
+        "get_error_hint",
+        "get_help",
+        "get_help_extra",
+        "get_help_option",
+        "get_help_option_names",
+        "get_help_record",
+        "get_help_spec",
+        "get_params",
+        "get_usage",
+        "get_usage_pieces",
+        "handle_parse_result",
+        "human_readable_name",
+        "is_bool_flag",
+        "iter_params_for_processing",
+        "lookup_default",
+        "make_formatter",
+        "make_metavar",
+        "make_parser",
+        "parse_args",
+        "process_value",
+        "prompt_for_value",
+        "protected_args",
+        "resolve_envvar_value",
+        "scope",
+        "set_parameter_source",
+        "to_info_dict",
+        "type_cast_value",
+        "value_from_envvar",
+        "value_is_missing"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/decorators.py",
+      "symbols": [
+        "confirmation_option",
+        "password_option"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/exceptions.py",
+      "symbols": [
+        "BadArgumentUsage",
+        "BadOptionUsage",
+        "NoArgsIsHelpError",
+        "NoSuchCommand",
+        "NoSuchOption",
+        "UsageError"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/exceptions.py",
+      "symbols": [
+        "MissingParameter",
+        "NoArgsIsHelpError",
+        "format_message"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/formatting.py",
+      "symbols": [
+        "iter_rows",
+        "join_options",
+        "measure_table",
+        "write_dl",
+        "write_paragraph"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/formatting.py",
+      "symbols": [
+        "dedent",
+        "indent",
+        "indentation",
+        "iter_rows",
+        "join_options",
+        "measure_table",
+        "write_dl",
+        "write_heading",
+        "write_paragraph",
+        "write_usage"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/globals.py",
+      "symbols": [
+        "pop_context",
+        "push_context",
+        "resolve_color_default"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/globals.py",
+      "symbols": [
+        "pop_context",
+        "push_context",
+        "resolve_color_default"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/parser.py",
+      "symbols": [
+        "add_argument",
+        "takes_value"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/parser.py",
+      "symbols": [
+        "add_argument",
+        "add_option",
+        "parse_args",
+        "takes_value"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/shell_completion.py",
+      "symbols": [
+        "func_name",
+        "get_completion_args",
+        "get_completion_class",
+        "source_vars"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/shell_completion.py",
+      "symbols": [
+        "BashComplete",
+        "FishComplete",
+        "PowerShellComplete",
+        "ZshComplete",
+        "func_name",
+        "get_completion_class",
+        "get_completions",
+        "source_vars"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/termui.py",
+      "symbols": [
+        "raw_terminal"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/termui.py",
+      "symbols": [
+        "hidden_prompt_func",
+        "raw_terminal"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/testing.py",
+      "symbols": [
+        "EchoingStdin",
+        "get_default_prog_name",
+        "make_env",
+        "make_input_stream",
+        "read1",
+        "readlines"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/testing.py",
+      "symbols": [
+        "BytesIOCopy",
+        "EchoingStdin",
+        "StreamMixer",
+        "get_default_prog_name",
+        "make_env",
+        "make_input_stream",
+        "read1",
+        "readlines"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/types.py",
+      "symbols": [
+        "BoolParamType",
+        "CompositeParamType",
+        "DateTimeInfoDict",
+        "FileInfoDict",
+        "FloatParamType",
+        "IntParamType",
+        "OptionHelpExtra",
+        "ParamTypeInfoDict",
+        "PathInfoDict",
+        "StringParamType",
+        "TupleInfoDict",
+        "UUIDParameterType",
+        "UnprocessedParamType",
+        "arity",
+        "coerce_path_result",
+        "get_missing_message",
+        "normalize_choice",
+        "resolve_lazy_flag",
+        "split_envvar_value",
+        "str_to_bool"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/types.py",
+      "symbols": [
+        "CompositeParamType",
+        "DateTimeInfoDict",
+        "FileInfoDict",
+        "FloatParamType",
+        "FuncParamType",
+        "OptionHelpExtra",
+        "ParamTypeInfoDict",
+        "PathInfoDict",
+        "TupleInfoDict",
+        "UUIDParameterType",
+        "UnprocessedParamType",
+        "coerce_path_result",
+        "convert_type",
+        "get_invalid_choice_message",
+        "resolve_lazy_flag",
+        "str_to_bool",
+        "to_info_dict"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    },
+    {
+      "kind": "untested_public_api",
+      "module": "src/click/utils.py",
+      "symbols": [
+        "close_intelligently",
+        "get_app_dir"
+      ],
+      "evidence": "Public symbols are present in source analysis but not referenced by discovered tests."
+    },
+    {
+      "kind": "undocumented_public_api",
+      "module": "src/click/utils.py",
+      "symbols": [
+        "close_intelligently"
+      ],
+      "evidence": "Public symbols are absent from the repository documentation corpus."
+    }
+  ]
+}

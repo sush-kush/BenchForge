@@ -1,0 +1,5 @@
+Repository: https://github.com/pallets/click
+Release: 8.5.1
+Base commit: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+Baseline tests: 2434 passed,24 skipped,31000 deselected,1 xfailed
+Test duration: 14.92 seconds

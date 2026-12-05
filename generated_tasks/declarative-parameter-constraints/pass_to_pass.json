@@ -1,0 +1,8 @@
+{
+  "description": "The original Click regression suite must remain passing before and after the feature implementation.",
+  "command": "pytest -q /app/click/tests",
+  "test_directory": "environment/click/tests",
+  "expected_baseline": "pass",
+  "expected_reference": "pass",
+  "expected_summary": "2434 passed, 24 skipped, 1 xfailed"
+}

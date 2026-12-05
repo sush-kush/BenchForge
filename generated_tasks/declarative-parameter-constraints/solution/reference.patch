@@ -1,0 +1,207 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..aa1417a 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -15,6 +15,9 @@ from .core import Group as Group
+ from .core import Option as Option
+ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
++from .constraints import ExactlyOneOf as ExactlyOneOf
++from .constraints import MutuallyExclusive as MutuallyExclusive
++from .constraints import RequiredTogether as RequiredTogether
+ from .decorators import argument as argument
+ from .decorators import command as command
+ from .decorators import confirmation_option as confirmation_option
+diff --git a/src/click/constraints.py b/src/click/constraints.py
+new file mode 100644
+index 0000000..5ef0f9b
+--- /dev/null
++++ b/src/click/constraints.py
+@@ -0,0 +1,52 @@
++"""Declarative relationships between command parameters."""
++
++from __future__ import annotations
++
++import typing as t
++
++
++class _Constraint:
++    """Base implementation for public parameter constraints."""
++
++    kind: str
++
++    def __init__(self, *param_names: str) -> None:
++        if len(param_names) < 2:
++            raise ValueError("A constraint requires at least two parameters.")
++
++        if any(not isinstance(name, str) for name in param_names):
++            raise TypeError("Constraint parameter names must be strings.")
++
++        if any(not name for name in param_names):
++            raise ValueError("Constraint parameter names must not be empty.")
++
++        if len(set(param_names)) != len(param_names):
++            raise ValueError("Constraint parameter names must be unique.")
++
++        self.param_names: tuple[str, ...] = tuple(param_names)
++
++    def __repr__(self) -> str:
++        names = ", ".join(repr(name) for name in self.param_names)
++        return f"{type(self).__name__}({names})"
++
++
++class MutuallyExclusive(_Constraint):
++    """Allow at most one of the named parameters to be supplied."""
++
++    kind = "mutually exclusive"
++
++
++class ExactlyOneOf(_Constraint):
++    """Require exactly one of the named parameters to be supplied."""
++
++    kind = "exactly one of"
++
++
++class RequiredTogether(_Constraint):
++    """Require all named parameters to be supplied together."""
++
++    kind = "required together"
++
++
++if t.TYPE_CHECKING:
++    Constraint = MutuallyExclusive | ExactlyOneOf | RequiredTogether
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..c6476c5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -23,6 +23,10 @@ from types import TracebackType
+ from . import types
+ from ._utils import FLAG_NEEDS_VALUE
+ from ._utils import UNSET
++from .constraints import _Constraint
++from .constraints import ExactlyOneOf
++from .constraints import MutuallyExclusive
++from .constraints import RequiredTogether
+ from .exceptions import Abort
+ from .exceptions import BadParameter
+ from .exceptions import ClickException
+@@ -1032,6 +1036,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    constraints: tuple[_Constraint, ...]
+
+     def __init__(
+         self,
+@@ -1047,6 +1052,7 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        constraints: cabc.Sequence[_Constraint] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1082,8 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self.constraints = tuple(constraints or ())
++        self._constraint_bindings = self._bind_constraints(self.constraints)
+
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1156,6 +1164,78 @@ class Command:
+
+         return params
+
++    def _bind_constraints(
++        self, constraints: cabc.Sequence[_Constraint]
++    ) -> tuple[tuple[_Constraint, tuple[Parameter, ...]], ...]:
++        bindings: list[tuple[_Constraint, tuple[Parameter, ...]]] = []
++
++        for constraint in constraints:
++            if not isinstance(constraint, _Constraint):
++                raise TypeError("constraints must contain Click constraint objects.")
++
++            parameters: list[Parameter] = []
++            for name in constraint.param_names:
++                matches = [param for param in self.params if param.name == name]
++
++                if not matches:
++                    raise ValueError(
++                        f"Unknown parameter name {name!r} in {constraint!r}."
++                    )
++
++                if len(matches) > 1:
++                    raise ValueError(
++                        f"Parameter name {name!r} is not unique in {constraint!r}."
++                    )
++
++                parameters.append(matches[0])
++
++            bindings.append((constraint, tuple(parameters)))
++
++        return tuple(bindings)
++
++    def _validate_constraints(self, ctx: Context) -> None:
++        if not self._constraint_bindings or ctx.resilient_parsing:
++            return
++
++        for constraint, parameters in self._constraint_bindings:
++            for name, parameter in zip(constraint.param_names, parameters):
++                matches = [param for param in self.params if param.name == name]
++
++                if len(matches) != 1 or matches[0] is not parameter:
++                    raise RuntimeError(
++                        "Command parameters changed after constraints were resolved"
++                    )
++
++            supplied = [
++                parameter
++                for parameter in parameters
++                if ctx.get_parameter_source(parameter.name)
++                in {
++                    ParameterSource.COMMANDLINE,
++                    ParameterSource.ENVIRONMENT,
++                    ParameterSource.PROMPT,
++                    ParameterSource.DEFAULT_MAP,
++                }
++                and not parameter.value_is_missing(ctx.params.get(parameter.name))
++            ]
++
++            hints = ", ".join(
++                parameter.get_error_hint(ctx) for parameter in parameters
++            )
++
++            if isinstance(constraint, MutuallyExclusive) and len(supplied) > 1:
++                message = f"parameters are mutually exclusive: {hints}"
++            elif isinstance(constraint, ExactlyOneOf) and len(supplied) != 1:
++                message = f"exactly one of {hints} is required"
++            elif isinstance(constraint, RequiredTogether) and supplied and len(
++                supplied
++            ) != len(parameters):
++                message = f"parameters must be provided together: {hints}"
++            else:
++                continue
++
++            raise UsageError(message, ctx)
++
+     def format_usage(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the usage line into the formatter.
+
+@@ -1395,12 +1475,15 @@ class Command:
+
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
++        self._validate_constraints(ctx)
+         return args
+
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+         """
++        self._validate_constraints(ctx)
++
+         if self.deprecated:
+             message = _(
+                 "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
