@@ -9,7 +9,7 @@ A Harbor benchmark task demonstrating declarative validation constraints for par
 - **Target project:** Pallets Click
 - **Baseline version:** Click 8.5.1
 - **Feature:** Declarative Parameter Constraints
-- **Acceptance tests:** 25
+- **Acceptance tests:** 27
 
 ## Task Overview
 
@@ -24,19 +24,20 @@ The task includes:
 
 ## Validation Results
 
-| Agent | Reward | Feature Tests |
-|---|---:|---:|
-| Oracle | 1.0 | 25/25 passed |
-| NOP | 0.0 | 0/25 passed |
+| Agent | Reward | Feature Tests | Regression Tests |
+|---|---:|---:|---:|
+| Oracle | 1.0 | Passed | Passed |
+| NOP | 0.0 | Failed (expected) | Passed |
 
-Both final validation runs completed without exceptions.
+Both current validation runs completed without exceptions.
+The package contains 27 acceptance tests.
 
 ## Run from the Project Root
 
 ```bash
-harbor lint generated_tasks/declarative-parameter-constraints
-harbor run --agent oracle --path generated_tasks/declarative-parameter-constraints
-harbor run --agent nop --path generated_tasks/declarative-parameter-constraints
+.venv/bin/harbor lint generated_tasks/declarative-parameter-constraints
+.venv/bin/harbor run --agent oracle --path generated_tasks/declarative-parameter-constraints
+.venv/bin/harbor run --agent nop --path generated_tasks/declarative-parameter-constraints
 ```
 
 ## Source Attribution

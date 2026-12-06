@@ -4,5 +4,5 @@
   "test_file": "tests/test_constraints.py",
   "expected_baseline": "fail",
   "expected_reference": "pass",
-  "test_count": 25
+  "test_count": 27
 }
