@@ -39,6 +39,10 @@ Additional checks:
 - Local pipeline tests: 16 passed
 - Local Click regression suite: 2458 passed, 24 skipped, 1 xfailed
 
+The local Click regression count above is separate from the expected summary recorded
+for the benchmark's containerized regression command in
+`generated_tasks/declarative-parameter-constraints/pass_to_pass.json`.
+
 Historical 25-test validation snapshots are preserved in
 `evidence/final-oracle/` and `evidence/final-nop/`.
 
